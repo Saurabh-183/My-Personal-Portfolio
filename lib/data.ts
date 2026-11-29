@@ -9,6 +9,7 @@ export const portfolioData = {
     email: "agnihotrisaurabh303@gmail.com",
     github: "https://github.com/Saurabh-183",
     linkedin: "https://www.linkedin.com/in/saurabh181/",
+    resume: "https://drive.google.com/file/d/1qVB4yCz0UhHOiTtZUdHW2XlhbMVbR0kS/view?usp=sharing",
     avatarDark: "https://avatars.githubusercontent.com/u/178274919?v=4",
     avatarLight: "https://avatars.githubusercontent.com/u/178274919?v=4", // You can change this to a different image URL for light mode
     summary:

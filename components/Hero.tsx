@@ -133,7 +133,7 @@ export default function Hero() {
               View Projects
             </a>
             <a
-              href="https://drive.google.com/file/d/1YMKwiotnxrlxTXsR287V4BJ5YaXGeyVK/view?usp=sharing"
+              href={personal.resume || "https://drive.google.com/file/d/1qVB4yCz0UhHOiTtZUdHW2XlhbMVbR0kS/view?usp=sharing"}
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-3 border border-[#00f5d4] text-[#00f5d4] font-semibold text-sm tracking-wide hover:bg-[rgba(0,245,212,0.08)] hover:-translate-y-0.5 transition-all flex items-center gap-2"
@@ -166,17 +166,25 @@ export default function Hero() {
           className="hidden lg:block absolute right-[6%] top-[25%] -translate-y-1/2 z-10 animate-fade-up pointer-events-auto"
           style={{ animationDelay: "0.5s" }}
         >
-          <div className="relative w-[320px] xl:w-[380px]">
-            <div className="absolute inset-0 rounded-2xl bg-[#00f5d4] opacity-10 blur-3xl scale-110" />
-            <Image
-              src={personal.avatarDark}
-              alt="Saurabh Agnihotri"
-              width={380}
-              height={380}
-              className="rounded-2xl border-2 border-[#00f5d4] relative z-10 saturate-110 object-cover"
-              style={{ boxShadow: "0 0 60px rgba(0,245,212,0.2), 0 0 120px rgba(0,245,212,0.08)" }}
-              priority
-            />
+          <div className="relative w-[340px] xl:w-[400px] h-[340px] xl:h-[400px]">
+            {/* Soft ambient background glow */}
+            <div className="absolute inset-0 rounded-full bg-[#00f5d4]/15 blur-3xl scale-110 pointer-events-none" />
+            <div
+              className="relative w-full h-full"
+              style={{
+                maskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 98%)",
+                WebkitMaskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 98%)",
+              }}
+            >
+              <Image
+                src={personal.avatarDark}
+                alt="Saurabh Agnihotri"
+                width={400}
+                height={400}
+                className="w-full h-full object-cover saturate-110"
+                priority
+              />
+            </div>
           </div>
         </motion.div>
       </div>
@@ -226,7 +234,7 @@ export default function Hero() {
                 Explore Projects
               </a>
               <a
-                href="https://drive.google.com/file/d/1iRQAR9Qza7rcpevBGVAUfJ4XZRnbqZob/view?usp=sharing"
+                href={personal.resume || "https://drive.google.com/file/d/1qVB4yCz0UhHOiTtZUdHW2XlhbMVbR0kS/view?usp=sharing"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 bg-white text-slate-900 border border-slate-200 font-medium text-sm hover:bg-slate-50 transition-colors rounded-sm shadow-sm"
@@ -252,21 +260,31 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Profile Image (Sharp, structural layout) */}
-          <div className="w-full lg:w-[400px] relative mt-12 lg:mt-0">
-            <div className="absolute inset-0 bg-slate-200 translate-x-4 translate-y-4 rounded-xl" />
-            <div className="absolute inset-0 bg-blue-100 translate-x-2 translate-y-2 rounded-xl" />
-            <div className="relative bg-white border border-slate-200 p-2 rounded-xl shadow-lg">
+          {/* Profile Image - Borderless with outer transparency fade */}
+          <motion.div
+            animate={{ y: [-8, 8, -8] }}
+            transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+            className="w-full lg:w-[380px] xl:w-[420px] relative mt-12 lg:mt-0 flex items-center justify-center"
+          >
+            {/* Soft ambient background glow */}
+            <div className="absolute inset-0 rounded-full bg-blue-500/10 blur-3xl scale-110 pointer-events-none" />
+            <div
+              className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] lg:w-[380px] lg:h-[380px]"
+              style={{
+                maskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 98%)",
+                WebkitMaskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 98%)",
+              }}
+            >
               <Image
                 src={personal.avatarLight}
                 alt="Saurabh Agnihotri"
                 width={400}
                 height={400}
-                className="rounded-lg object-cover w-full h-auto grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-500"
                 priority
               />
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>
