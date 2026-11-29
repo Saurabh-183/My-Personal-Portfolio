@@ -50,6 +50,14 @@ export default function Experience() {
                   <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#00f5d4] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
                   <div className="pt-1">
                     <p className="font-mono text-[#00f5d4] text-sm leading-relaxed">{exp.period}</p>
+                    {"status" in exp && exp.status && (
+                      <div className="mt-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[rgba(0,245,212,0.1)] text-[#00f5d4] border border-[#00f5d4]/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#00f5d4] animate-pulse" />
+                          {exp.status}
+                        </span>
+                      </div>
+                    )}
                     <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{exp.location}</p>
                   </div>
                   <div className="bg-[#0a1118] border border-[rgba(0,245,212,0.1)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.3)] transition-colors relative">
@@ -118,9 +126,17 @@ export default function Experience() {
                         <p className="text-blue-600 font-medium">{exp.company}</p>
                       </div>
                       <div className="text-left md:text-right">
-                        <span className="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium mb-1">
-                          {exp.period}
-                        </span>
+                        <div className="flex flex-wrap items-center md:justify-end gap-2 mb-1">
+                          <span className="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                            {exp.period}
+                          </span>
+                          {"status" in exp && exp.status && (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              {exp.status}
+                            </span>
+                          )}
+                        </div>
                         <p className="text-slate-500 text-sm">{exp.location}</p>
                       </div>
                     </div>
