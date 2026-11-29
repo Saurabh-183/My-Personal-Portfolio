@@ -14,5 +14,10 @@
         "Unnao",
         "Uttar",
         "XAMPP"
-    ]
+    ],
+    "workbench.colorCustomizations": {
+        "statusBar.background": "#4e3399",
+        "statusBar.foreground": "#ffffff",
+        "sash.hoverBorder": "#4e3399"
+    }
 }

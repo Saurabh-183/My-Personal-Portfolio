@@ -2,6 +2,7 @@ export const portfolioData = {
   personal: {
     name: "Saurabh Agnihotri",
     role: "Software Development Engineer (SDE-I)",
+    noticePeriod: "Serving Notice Period",
     experience: "2+ Years Experience",
     location: "Gurugram, Haryana, India",
     phone: "+91 8737050286",
@@ -60,6 +61,7 @@ export const portfolioData = {
       company: "Carbon Crunch",
       role: "Software Developer Engineer - I",
       period: "May 2026 — Present",
+      status: "Serving Notice Period",
       location: "Noida, Uttar Pradesh",
       points: [
         "Engineered an enterprise multi-tenant compliance SaaS platform managing statutory carbon and energy filings (BEE PAT, MoEFCC CCTS, RCO, CEA) for 109+ industrial operating units across conglomerates (Trident, Kajaria, Chiripal, UltraTech).",
@@ -89,17 +91,28 @@ export const portfolioData = {
   projects: [
     {
       num: "001",
-      title: "Industrial GHG & Energy Compliance Platform",
+      title: "Enterprise GHG & Compliance Management Platform",
       role: "Full-Stack Developer / Software Engineer",
       description:
-        "Engineered an enterprise multi-tenant compliance SaaS platform managing statutory carbon and energy filings (BEE PAT, MoEFCC CCTS, RCO/RPO, CEA) for 109+ industrial operating units across conglomerates (Trident, Kajaria, UltraTech). Architected Next.js 16 RESTful API route handlers, automated energy reconciliation engines with tolerance thresholds, two-tier cryptographic audit locking, and Google Drive Cloud Evidence Vault.",
-      stack: ["Next.js 16", "React 19", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS", "Recharts"],
-      github: "https://ghg-compliance-cms.vercel.app",
-      live: "https://ghg-compliance-cms.vercel.app",
+        "Enterprise SaaS compliance management platform built with Next.js 16, React 19, and MongoDB. Automates statutory carbon and energy filings (BEE PAT, MoEFCC CCTS, RCO/RPO) across 60+ corporate groups and 120+ manufacturing units with 4-tier RBAC, dynamic multi-year applicability matrices, and real-time schema validation.",
+      stack: ["Next.js 16", "React 19", "TypeScript", "MongoDB", "Material-UI", "Tailwind CSS", "Recharts"],
+      github: "https://ghg-compliance-cms.vercel.app/login",
+      live: "https://ghg-compliance-cms.vercel.app/login",
       featured: true,
     },
     {
       num: "002",
+      title: "Audit & Evidence Reconciliation Engine",
+      role: "Full-Stack Developer / Software Engineer",
+      description:
+        "Automated compliance audit and evidence reconciliation pipeline integrating Google Drive APIs and SheetJS (xlsx). Cross-validates declared monthly industrial energy consumption against utility workbooks with configurable tolerance thresholds, flags auto-detected discrepancies, and provides two-tier cryptographic audit locking.",
+      stack: ["Next.js 16", "TypeScript", "Node.js", "MongoDB", "Google Drive API", "SheetJS", "Tailwind CSS"],
+      github: "https://ghg-compliance-cms.vercel.app/login",
+      live: "https://ghg-compliance-cms.vercel.app/login",
+      featured: true,
+    },
+    {
+      num: "003",
       title: "Greenhouse Gas & ESG (Compliance Platform)",
       description:
         "Engineered an Enterprise ESG and Greenhouse Gas (GHG) reporting platform with a scalable microservices ecosystem (Node.js & FastAPI) to automate data collection and generate regulatory compliance reports (BRSR, CBAM, RCO). Designed dynamic calculation engines applying correct emission factors and deployed on AWS ECS with optimized CI/CD pipelines.",
@@ -108,7 +121,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "003",
+      num: "004",
       title: "Ctrl+F Quotation (AI-Powered Quotation Search Tool)",
       description:
         "Planned a web-based search tool to efficiently retrieve data using keyword-based filtering. Built backend APIs with Node.js and Express.js for fast data processing. Integrated MySQL for efficient data storage, indexing, and querying, improving search performance and response time.",
@@ -117,7 +130,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "004",
+      num: "005",
       title: "Face Recognition Visitor Management System (VMS)",
       description:
         "Engineered an AI-powered visitor system featuring real-time face registration and contactless identification. Automated entry workflows with QR-based validation and email triggers, reducing check-in time and improving organizational security. Optimized overall performance through server-side rendering, secure data encryption, and role-based access control (RBAC) to safeguard sensitive identity and meeting data.",
@@ -126,7 +139,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "005",
+      num: "006",
       title: "In-Flight Ordering System (Air India Express)",
       description:
         "Designed a web-based management platform featuring an interactive Admin Dashboard for real-time inventory tracking and passenger order management. Built a centralized MySQL database to manage flight details, product catalogue (meals, snacks, and canteen items), stock availability, and passenger orders — ensuring high data integrity and fast data retrieval.",
@@ -135,7 +148,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "006",
+      num: "007",
       title: "Employee Leave Management System",
       description:
         "Planned and worked on web-based Employee Leave Management System (ELMS) using PHP and MySQL, automating the workflow for leave applications and approvals. Implemented a centralized database architecture to store employee leave data, ensuring efficient data retrieval and management across the organization.",
@@ -144,7 +157,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      num: "007",
+      num: "008",
       title: "Groupware Meeting",
       description:
         "Initiated a collaborative Groupware application using React for dynamic, reusable Components and efficient state management. Utilized Context API and Reducers to manage complex global states, ensuring code maintainability.",

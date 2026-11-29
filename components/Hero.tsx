@@ -96,11 +96,19 @@ export default function Hero() {
         
         {/* Content */}
         <div className="relative z-10 max-w-2xl pt-32 h-full flex flex-col justify-center min-h-screen pointer-events-auto">
-          <div className="flex items-center gap-3 mb-6 animate-fade-up">
-            <span className="w-10 h-px bg-[#00f5d4]" />
-            <span className="font-mono text-[#00f5d4] text-xs tracking-[0.2em] uppercase">
-              {personal.role}
-            </span>
+          <div className="flex flex-wrap items-center gap-3 mb-6 animate-fade-up">
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-px bg-[#00f5d4]" />
+              <span className="font-mono text-[#00f5d4] text-xs tracking-[0.2em] uppercase">
+                {personal.role}
+              </span>
+            </div>
+            {personal.noticePeriod && (
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(0,245,212,0.1)] border border-[#00f5d4]/30 text-[#00f5d4] text-xs font-mono font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#00f5d4] animate-pulse" />
+                {personal.noticePeriod}
+              </span>
+            )}
           </div>
 
           <h1 className="text-[clamp(3rem,8vw,5.5rem)] font-extrabold leading-none mb-4 tracking-tight animate-fade-up" style={{ animationDelay: "0.2s" }}>
@@ -141,7 +149,7 @@ export default function Hero() {
               <div className="text-xs text-[#7a99a8] font-mono tracking-wider uppercase mt-0.5">Years Exp.</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-[#00f5d4]">7+</div>
+              <div className="text-2xl font-bold text-[#00f5d4]">8+</div>
               <div className="text-xs text-[#7a99a8] font-mono tracking-wider uppercase mt-0.5">Projects</div>
             </div>
             <div>
@@ -180,9 +188,17 @@ export default function Hero() {
           
           {/* Text Content */}
           <div className="flex-1 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 bg-white border border-slate-200 text-slate-700 font-mono text-xs font-semibold uppercase tracking-wider rounded-md shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-              {personal.role}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 font-mono text-xs font-semibold uppercase tracking-wider rounded-md shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                {personal.role}
+              </div>
+              {personal.noticePeriod && (
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-semibold rounded-md shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  {personal.noticePeriod}
+                </div>
+              )}
             </div>
 
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 font-sans">
@@ -226,7 +242,7 @@ export default function Hero() {
                 <div className="text-xs text-slate-500 font-mono tracking-wider uppercase mt-1 font-semibold">Years Exp.</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-slate-900">7+</div>
+                <div className="text-2xl font-bold text-slate-900">8+</div>
                 <div className="text-xs text-slate-500 font-mono tracking-wider uppercase mt-1 font-semibold">Projects</div>
               </div>
               <div>
