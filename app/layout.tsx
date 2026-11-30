@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     url: "https://portfolio-saurabh-181.vercel.app",
     type: "website",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
 };
 
 import { ThemeProvider } from "./ThemeProvider";
