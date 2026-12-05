@@ -97,8 +97,8 @@ export const portfolioData = {
       description:
         "Enterprise SaaS compliance management platform built with Next.js 16, React 19, and MongoDB. Automates statutory carbon and energy filings (BEE PAT, MoEFCC CCTS, RCO/RPO) across 60+ corporate groups and 120+ manufacturing units with 4-tier RBAC, dynamic multi-year applicability matrices, and real-time schema validation.",
       stack: ["Next.js 16", "React 19", "TypeScript", "MongoDB", "Material-UI", "Tailwind CSS", "Recharts"],
-      github: "https://ghg-compliance-cms.vercel.app/login",
-      live: "https://ghg-compliance-cms.vercel.app/login",
+      github: "",
+      live: "",
       featured: true,
     },
     {
@@ -108,8 +108,8 @@ export const portfolioData = {
       description:
         "Automated compliance audit and evidence reconciliation pipeline integrating Google Drive APIs and SheetJS (xlsx). Cross-validates declared monthly industrial energy consumption against utility workbooks with configurable tolerance thresholds, flags auto-detected discrepancies, and provides two-tier cryptographic audit locking.",
       stack: ["Next.js 16", "TypeScript", "Node.js", "MongoDB", "Google Drive API", "SheetJS", "Tailwind CSS"],
-      github: "https://ghg-compliance-cms.vercel.app/login",
-      live: "https://ghg-compliance-cms.vercel.app/login",
+      github: "",
+      live: "",
       featured: true,
     },
     {

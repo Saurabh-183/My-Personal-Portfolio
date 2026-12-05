@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { portfolioData } from "@/lib/data";
+import { getCornerMotionProps, SHORT_IN_VIEW_OPTIONS } from "@/lib/motion";
 import Reveal from "./Reveal";
+import { motion, useInView } from "framer-motion";
 import {
   Mail,
   Send,
@@ -22,6 +24,8 @@ import {
 
 export default function Contact() {
   const { personal } = portfolioData;
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const isCardsInView = useInView(cardsRef, SHORT_IN_VIEW_OPTIONS);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -160,7 +164,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 px-6 md:px-16 relative bg-transparent">
+    <section id="contact" className="py-28 px-6 md:px-16 relative bg-transparent overflow-x-clip">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -183,10 +187,18 @@ export default function Contact() {
         </Reveal>
 
         {/* Content Grid - Equal Width (50% / 50%) & Equal Height */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div ref={cardsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           
           {/* Left Column: Direct Channels & Information (Equal Size) */}
-          <Reveal delay={100} className="h-full">
+          <motion.div
+            {...getCornerMotionProps(0, 2, isCardsInView, {
+              x: -240,
+              y: 120,
+              rotate: -6,
+              scale: 0.84,
+            })}
+            className="h-full"
+          >
             <div className="bg-white dark:bg-[#0f1922] border border-slate-200 dark:border-[rgba(0,245,212,0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
               
               <div>
@@ -309,10 +321,18 @@ export default function Contact() {
               </div>
 
             </div>
-          </Reveal>
+          </motion.div>
 
           {/* Right Column: Contact Message Form (Equal Size) */}
-          <Reveal delay={200} className="h-full">
+          <motion.div
+            {...getCornerMotionProps(1, 2, isCardsInView, {
+              x: 240,
+              y: -120,
+              rotate: 6,
+              scale: 0.84,
+            })}
+            className="h-full"
+          >
             <div className="bg-white dark:bg-[#0f1922] border border-slate-200 dark:border-[rgba(0,245,212,0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
               
               <div>
@@ -459,7 +479,7 @@ export default function Contact() {
               </div>
 
             </div>
-          </Reveal>
+          </motion.div>
 
         </div>
 

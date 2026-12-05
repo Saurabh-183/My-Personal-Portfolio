@@ -1,9 +1,22 @@
+"use client";
+
+import { useRef } from "react";
 import { portfolioData } from "@/lib/data";
+import { CARDS_IN_VIEW_OPTIONS, getCornerMotionProps, SHORT_IN_VIEW_OPTIONS } from "@/lib/motion";
 import SectionHeader from "./SectionHeader";
-import Reveal from "./Reveal";
+import { motion, useInView } from "framer-motion";
 
 export default function Experience() {
   const experiences = portfolioData.experience;
+  const darkExpRef = useRef<HTMLDivElement>(null);
+  const darkEduRef = useRef<HTMLDivElement>(null);
+  const lightExpRef = useRef<HTMLDivElement>(null);
+  const lightEduRef = useRef<HTMLDivElement>(null);
+
+  const isDarkExpInView = useInView(darkExpRef, CARDS_IN_VIEW_OPTIONS);
+  const isDarkEduInView = useInView(darkEduRef, SHORT_IN_VIEW_OPTIONS);
+  const isLightExpInView = useInView(lightExpRef, CARDS_IN_VIEW_OPTIONS);
+  const isLightEduInView = useInView(lightEduRef, SHORT_IN_VIEW_OPTIONS);
   
   const educationItems = [
     {
@@ -36,71 +49,99 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-28 px-8 md:px-16 relative bg-transparent">
+    <section id="experience" className="py-28 px-8 md:px-16 relative bg-transparent overflow-x-clip">
       <SectionHeader num="02" title="Experience & Education" />
 
       {/* ----------------- DARK MODE UI ----------------- */}
       <div className="hidden dark:block max-w-5xl mx-auto relative">
         <div className="hidden md:block absolute left-[220px] top-4 bottom-0 w-px bg-gradient-to-b from-[#00f5d4] via-[rgba(0,245,212,0.2)] to-transparent" />
         <div className="flex flex-col gap-16">
-          <div className="flex flex-col gap-12">
+          <div ref={darkExpRef} className="flex flex-col gap-12">
             {experiences.map((exp, i) => (
-              <Reveal key={i}>
-                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
-                  <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#00f5d4] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
-                  <div className="pt-1">
-                    <p className="font-mono text-[#00f5d4] text-sm leading-relaxed">{exp.period}</p>
-                    {"status" in exp && exp.status && (
-                      <div className="mt-2">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[rgba(0,245,212,0.1)] text-[#00f5d4] border border-[#00f5d4]/30">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00f5d4] animate-pulse" />
-                          {exp.status}
-                        </span>
-                      </div>
-                    )}
-                    <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{exp.location}</p>
-                  </div>
-                  <div className="bg-[#0a1118] border border-[rgba(0,245,212,0.1)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.3)] transition-colors relative">
-                    <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.1)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.3)] transition-colors" />
-                    <h3 className="text-2xl font-bold mb-1">{exp.company}</h3>
-                    <p className="font-mono text-[#00f5d4] text-sm mb-6">{exp.role}</p>
-                    <ul className="space-y-3">
-                      {exp.points.map((point, j) => (
-                        <li key={j} className="text-[#7a99a8] text-[0.95rem] leading-relaxed font-light pl-5 relative">
-                          <span className="absolute left-0 text-[#00f5d4]">›</span>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
+              <div key={i} className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
+                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#00f5d4] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
+                <motion.div
+                  {...getCornerMotionProps(i, 2, isDarkExpInView, {
+                    x: -140,
+                    y: i % 2 === 0 ? -70 : 70,
+                    rotate: i % 2 === 0 ? -4 : 4,
+                    scale: 0.85,
+                  })}
+                  className="pt-1"
+                >
+                  <p className="font-mono text-[#00f5d4] text-sm leading-relaxed">{exp.period}</p>
+                  {"status" in exp && exp.status && (
+                    <div className="mt-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[rgba(0,245,212,0.1)] text-[#00f5d4] border border-[#00f5d4]/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00f5d4] animate-pulse" />
+                        {exp.status}
+                      </span>
+                    </div>
+                  )}
+                  <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{exp.location}</p>
+                </motion.div>
+                <motion.div
+                  {...getCornerMotionProps(i, 2, isDarkExpInView, {
+                    x: 230,
+                    y: i % 2 === 0 ? -110 : 110,
+                    rotate: i % 2 === 0 ? 5 : -5,
+                    scale: 0.84,
+                  })}
+                  className="bg-[#0a1118] border border-[rgba(0,245,212,0.1)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.3)] transition-colors relative"
+                >
+                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.1)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.3)] transition-colors" />
+                  <h3 className="text-2xl font-bold mb-1">{exp.company}</h3>
+                  <p className="font-mono text-[#00f5d4] text-sm mb-6">{exp.role}</p>
+                  <ul className="space-y-3">
+                    {exp.points.map((point, j) => (
+                      <li key={j} className="text-[#7a99a8] text-[0.95rem] leading-relaxed font-light pl-5 relative">
+                        <span className="absolute left-0 text-[#00f5d4]">›</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </div>
             ))}
           </div>
 
           <div className="w-full h-px bg-gradient-to-r from-transparent via-[rgba(0,245,212,0.1)] to-transparent my-4" />
 
-          <div className="flex flex-col gap-12">
+          <div ref={darkEduRef} className="flex flex-col gap-12">
             {educationItems.map((item, i) => (
-              <Reveal key={i}>
-                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
-                  <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#7a99a8] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:border-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
-                  <div className="pt-1">
-                    <p className="font-mono text-[#7a99a8] group-hover:text-[#00f5d4] transition-colors text-sm leading-relaxed">{item.period}</p>
-                    <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{item.location}</p>
+              <div key={i} className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
+                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#7a99a8] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:border-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
+                <motion.div
+                  {...getCornerMotionProps(i, 2, isDarkEduInView, {
+                    x: -140,
+                    y: i % 2 === 0 ? -70 : 70,
+                    rotate: i % 2 === 0 ? -4 : 4,
+                    scale: 0.85,
+                  })}
+                  className="pt-1"
+                >
+                  <p className="font-mono text-[#7a99a8] group-hover:text-[#00f5d4] transition-colors text-sm leading-relaxed">{item.period}</p>
+                  <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{item.location}</p>
+                </motion.div>
+                <motion.div
+                  {...getCornerMotionProps(i, 2, isDarkEduInView, {
+                    x: 230,
+                    y: i % 2 === 0 ? -110 : 110,
+                    rotate: i % 2 === 0 ? 5 : -5,
+                    scale: 0.84,
+                  })}
+                  className="bg-[#0a1118] border border-[rgba(0,245,212,0.05)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.2)] transition-colors relative"
+                >
+                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.05)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.2)] transition-colors" />
+                  <span className="text-xs font-mono text-[#00f5d4] mb-2 block tracking-widest uppercase opacity-60">{item.type}</span>
+                  <h3 className="text-xl font-bold mb-1 text-[#e8f4f8]">{item.degree}</h3>
+                  <p className="font-mono text-[#7a99a8] text-sm mb-6">{item.institution}</p>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-[rgba(0,245,212,0.05)] border border-[rgba(0,245,212,0.15)]">
+                    <span className="text-[#00f5d4] font-mono text-sm">{item.highlightLabel}</span>
+                    <span className="text-white font-bold">{item.highlightValue}</span>
                   </div>
-                  <div className="bg-[#0a1118] border border-[rgba(0,245,212,0.05)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.2)] transition-colors relative">
-                     <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.05)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.2)] transition-colors" />
-                    <span className="text-xs font-mono text-[#00f5d4] mb-2 block tracking-widest uppercase opacity-60">{item.type}</span>
-                    <h3 className="text-xl font-bold mb-1 text-[#e8f4f8]">{item.degree}</h3>
-                    <p className="font-mono text-[#7a99a8] text-sm mb-6">{item.institution}</p>
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-[rgba(0,245,212,0.05)] border border-[rgba(0,245,212,0.15)]">
-                      <span className="text-[#00f5d4] font-mono text-sm">{item.highlightLabel}</span>
-                      <span className="text-white font-bold">{item.highlightValue}</span>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
+                </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -116,9 +157,17 @@ export default function Experience() {
               <span className="w-8 h-1 bg-blue-600 rounded-full"></span>
               Work Experience
             </h3>
-            <div className="space-y-8">
+            <div ref={lightExpRef} className="space-y-8">
               {experiences.map((exp, i) => (
-                <Reveal key={i}>
+                <motion.div
+                  key={i}
+                  {...getCornerMotionProps(i, 2, isLightExpInView, {
+                    x: i % 2 === 0 ? -220 : 220,
+                    y: i % 2 === 0 ? -90 : 90,
+                    rotate: i % 2 === 0 ? -5 : 5,
+                    scale: 0.85,
+                  })}
+                >
                   <div className="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
                       <div>
@@ -149,7 +198,7 @@ export default function Experience() {
                       ))}
                     </ul>
                   </div>
-                </Reveal>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -160,9 +209,13 @@ export default function Experience() {
               <span className="w-8 h-1 bg-indigo-500 rounded-full"></span>
               Education
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div ref={lightEduRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {educationItems.map((item, i) => (
-                <Reveal key={i}>
+                <motion.div
+                  key={i}
+                  {...getCornerMotionProps(i, 2, isLightEduInView)}
+                  className="h-full"
+                >
                   <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
                     <span className="text-xs font-bold text-indigo-500 mb-2 uppercase tracking-wider">{item.type}</span>
                     <h4 className="text-lg font-bold text-slate-900 leading-snug mb-1">{item.degree}</h4>
@@ -175,7 +228,7 @@ export default function Experience() {
                       </div>
                     </div>
                   </div>
-                </Reveal>
+                </motion.div>
               ))}
             </div>
           </div>
