@@ -92,6 +92,18 @@ export const portfolioData = {
   projects: [
     {
       num: "001",
+      title: "Mentora — Teacher Session Booking & School Management Platform",
+      role: "Full-Stack Developer / Software Engineer",
+      status: "Work in Progress",
+      description:
+        "Full-stack session scheduling and academic management platform built with Node.js, Express, TypeScript, MongoDB/Mongoose, and a Next.js 16 + Material UI frontend. Features JWT auth with 4-tier RBAC, concurrency-safe atomic session booking, and MongoDB aggregation pipelines for date-filtered search, pagination, and session history tracking.",
+      stack: ["Next.js 16", "React 19", "TypeScript", "Node.js", "Express.js", "MongoDB", "Material UI"],
+      github: "",
+      live: "https://school-management-system-frontend-flame.vercel.app/",
+      featured: true,
+    },
+    {
+      num: "002",
       title: "Enterprise GHG & Compliance Management Platform",
       role: "Full-Stack Developer / Software Engineer",
       description:
@@ -102,7 +114,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "002",
+      num: "003",
       title: "Audit & Evidence Reconciliation Engine",
       role: "Full-Stack Developer / Software Engineer",
       description:
@@ -113,7 +125,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "003",
+      num: "004",
       title: "Greenhouse Gas & ESG (Compliance Platform)",
       description:
         "Engineered an Enterprise ESG and Greenhouse Gas (GHG) reporting platform with a scalable microservices ecosystem (Node.js & FastAPI) to automate data collection and generate regulatory compliance reports (BRSR, CBAM, RCO). Designed dynamic calculation engines applying correct emission factors and deployed on AWS ECS with optimized CI/CD pipelines.",
@@ -122,7 +134,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "004",
+      num: "005",
       title: "Ctrl+F Quotation (AI-Powered Quotation Search Tool)",
       description:
         "Planned a web-based search tool to efficiently retrieve data using keyword-based filtering. Built backend APIs with Node.js and Express.js for fast data processing. Integrated MySQL for efficient data storage, indexing, and querying, improving search performance and response time.",
@@ -131,7 +143,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "005",
+      num: "006",
       title: "Face Recognition Visitor Management System (VMS)",
       description:
         "Engineered an AI-powered visitor system featuring real-time face registration and contactless identification. Automated entry workflows with QR-based validation and email triggers, reducing check-in time and improving organizational security. Optimized overall performance through server-side rendering, secure data encryption, and role-based access control (RBAC) to safeguard sensitive identity and meeting data.",
@@ -140,7 +152,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "006",
+      num: "007",
       title: "In-Flight Ordering System (Air India Express)",
       description:
         "Designed a web-based management platform featuring an interactive Admin Dashboard for real-time inventory tracking and passenger order management. Built a centralized MySQL database to manage flight details, product catalogue (meals, snacks, and canteen items), stock availability, and passenger orders — ensuring high data integrity and fast data retrieval.",
@@ -149,7 +161,7 @@ export const portfolioData = {
       featured: true,
     },
     {
-      num: "007",
+      num: "008",
       title: "Employee Leave Management System",
       description:
         "Planned and worked on web-based Employee Leave Management System (ELMS) using PHP and MySQL, automating the workflow for leave applications and approvals. Implemented a centralized database architecture to store employee leave data, ensuring efficient data retrieval and management across the organization.",
@@ -158,7 +170,7 @@ export const portfolioData = {
       featured: false,
     },
     {
-      num: "008",
+      num: "009",
       title: "Groupware Meeting",
       description:
         "Initiated a collaborative Groupware application using React for dynamic, reusable Components and efficient state management. Utilized Context API and Reducers to manage complex global states, ensuring code maintainability.",

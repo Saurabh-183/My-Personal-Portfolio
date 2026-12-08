@@ -90,14 +90,24 @@ export default function Projects() {
                     className="group bg-[#0f1922] border border-[rgba(0,245,212,0.15)] p-7 flex flex-col gap-4 relative overflow-hidden transition-all duration-300 hover:border-[rgba(0,245,212,0.35)] hover:-translate-y-1.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5),0_0_40px_rgba(0,245,212,0.1)] h-full"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-[rgba(0,245,212,0.02)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                    {project.featured && (
-                      <span className="absolute top-4 right-4 font-mono text-[0.6rem] text-[#00f5d4] border border-[rgba(0,245,212,0.3)] px-2 py-0.5 tracking-widest">
-                        FEATURED
+                    <div className="flex items-center justify-between gap-2 relative z-10">
+                      <span className="font-mono text-[0.62rem] text-[#00f5d4] opacity-40 tracking-[0.25em]">
+                        PROJECT / {project.num}
                       </span>
-                    )}
-                    <span className="font-mono text-[0.62rem] text-[#00f5d4] opacity-40 tracking-[0.25em]">
-                      PROJECT / {project.num}
-                    </span>
+                      <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                        {"status" in project && project.status && (
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] text-amber-300 border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 tracking-widest uppercase">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                            {project.status}
+                          </span>
+                        )}
+                        {project.featured && (
+                          <span className="font-mono text-[0.6rem] text-[#00f5d4] border border-[rgba(0,245,212,0.3)] px-2 py-0.5 tracking-widest">
+                            FEATURED
+                          </span>
+                        )}
+                      </div>
+                    </div>
                     <h3 className="text-lg font-bold leading-tight group-hover:text-[#00f5d4] transition-colors duration-200 text-white">
                       {project.title}
                     </h3>
@@ -145,11 +155,19 @@ export default function Projects() {
                     {/* Decorative background circle */}
                     <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-50 rounded-full group-hover:scale-150 transition-transform duration-700 pointer-events-none" />
 
-                    {project.featured && (
-                      <div className="mb-4">
-                        <span className="px-3 py-1 bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider rounded-full border border-amber-100">
-                          Featured
-                        </span>
+                    {(project.featured || ("status" in project && project.status)) && (
+                      <div className="mb-4 flex flex-wrap items-center gap-2 relative z-10">
+                        {project.featured && (
+                          <span className="px-3 py-1 bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider rounded-full border border-amber-100">
+                            Featured
+                          </span>
+                        )}
+                        {"status" in project && project.status && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider rounded-full border border-blue-200">
+                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+                            {project.status}
+                          </span>
+                        )}
                       </div>
                     )}
 
