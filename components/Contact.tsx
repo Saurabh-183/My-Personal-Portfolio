@@ -170,16 +170,16 @@ export default function Contact() {
         {/* Header */}
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="font-mono text-blue-600 dark:text-[#00f5d4] text-xs tracking-[0.25em] uppercase mb-3 flex items-center justify-center gap-3">
-              <span className="w-8 h-px bg-blue-600 dark:bg-[#00f5d4]" />
+            <p className="font-mono text-theme-accent text-xs tracking-[0.25em] uppercase mb-3 flex items-center justify-center gap-3">
+              <span className="w-8 h-px bg-theme-accent" />
               06 · GET IN TOUCH
-              <span className="w-8 h-px bg-blue-600 dark:bg-[#00f5d4]" />
+              <span className="w-8 h-px bg-theme-accent" />
             </p>
             <h2 className="text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-tight text-slate-900 dark:text-white mb-4">
               {"Let's build something"}{" "}
-              <span className="text-blue-600 dark:text-[#00f5d4]">great</span>
+              <span className="text-theme-accent">great</span>
             </h2>
-            <p className="text-slate-600 dark:text-[#7a99a8] text-base md:text-lg font-light leading-relaxed">
+            <p className="text-slate-600 dark:text-theme-muted text-base md:text-lg font-light leading-relaxed">
               Have a project, role, or collaboration in mind? Drop a message below
               and it will be delivered directly to my email inbox.
             </p>
@@ -199,7 +199,7 @@ export default function Contact() {
             })}
             className="h-full"
           >
-            <div className="bg-white dark:bg-[#0f1922] border border-slate-200 dark:border-[rgba(0,245,212,0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
+            <div className="bg-white dark:bg-theme-hover border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
               
               <div>
                 {/* Status Badge */}
@@ -209,10 +209,10 @@ export default function Contact() {
                 </div>
 
                 <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-blue-600 dark:text-[#00f5d4]" />
+                  <Sparkles className="w-5 h-5 text-theme-accent" />
                   Direct Channels
                 </h3>
-                <p className="text-slate-600 dark:text-[#7a99a8] text-sm leading-relaxed mb-6 font-light">
+                <p className="text-slate-600 dark:text-theme-muted text-sm leading-relaxed mb-6 font-light">
                   Feel free to reach out directly through any of my verified channels
                   or send an email with one click.
                 </p>
@@ -221,16 +221,16 @@ export default function Contact() {
                 <div className="flex flex-col gap-3.5 mb-6">
                   
                   {/* Email Card */}
-                  <div className="bg-slate-50 dark:bg-[#050a0e]/80 border border-slate-200 dark:border-[rgba(0,245,212,0.15)] rounded-xl p-4 flex items-center justify-between gap-3">
+                  <div className="bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.85)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.15)] rounded-xl p-4 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-[rgba(0,245,212,0.1)] flex items-center justify-center text-blue-600 dark:text-[#00f5d4] shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-theme-accent/10 flex items-center justify-center text-theme-accent shrink-0">
                         <Mail className="w-4 h-4" />
                       </div>
                       <div className="truncate">
-                        <p className="text-[11px] font-mono text-slate-500 dark:text-[#7a99a8] uppercase">Email</p>
+                        <p className="text-[11px] font-mono text-slate-500 dark:text-theme-muted uppercase">Email</p>
                         <a
                           href={`mailto:${personal.email}`}
-                          className="text-xs md:text-sm font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-[#00f5d4] transition-colors truncate block"
+                          className="text-xs md:text-sm font-semibold text-slate-900 dark:text-white hover:text-theme-accent transition-colors truncate block"
                         >
                           {personal.email}
                         </a>
@@ -238,7 +238,7 @@ export default function Contact() {
                     </div>
                     <a
                       href={`mailto:${personal.email}`}
-                      className="shrink-0 text-xs px-3.5 py-1.5 rounded-lg border border-blue-500/30 dark:border-[rgba(0,245,212,0.3)] bg-white dark:bg-[#0f1922] text-blue-600 dark:text-[#00f5d4] hover:bg-blue-600 hover:text-white dark:hover:bg-[#00f5d4] dark:hover:text-[#050a0e] transition-all font-mono font-medium flex items-center gap-1.5 shadow-sm"
+                      className="shrink-0 text-xs px-3.5 py-1.5 rounded-lg border border-theme-accent/30 bg-white dark:bg-theme-hover text-theme-accent hover:bg-theme-accent hover:text-theme-contrast transition-all font-mono font-medium flex items-center gap-1.5 shadow-sm"
                     >
                       <span>Send Email</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -247,16 +247,16 @@ export default function Contact() {
 
                   {/* Phone / WhatsApp Card */}
                   {personal.phone && (
-                    <div className="bg-slate-50 dark:bg-[#050a0e]/80 border border-slate-200 dark:border-[rgba(0,245,212,0.15)] rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div className="bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.85)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.15)] rounded-xl p-4 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 overflow-hidden">
-                        <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-[rgba(0,245,212,0.1)] flex items-center justify-center text-blue-600 dark:text-[#00f5d4] shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-theme-accent/10 flex items-center justify-center text-theme-accent shrink-0">
                           <Phone className="w-4 h-4" />
                         </div>
                         <div className="truncate">
-                          <p className="text-[11px] font-mono text-slate-500 dark:text-[#7a99a8] uppercase">Phone / WhatsApp</p>
+                          <p className="text-[11px] font-mono text-slate-500 dark:text-theme-muted uppercase">Phone / WhatsApp</p>
                           <a
                             href={`tel:${personal.phone.replace(/\s+/g, "")}`}
-                            className="text-xs md:text-sm font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-[#00f5d4] transition-colors truncate block"
+                            className="text-xs md:text-sm font-semibold text-slate-900 dark:text-white hover:text-theme-accent transition-colors truncate block"
                           >
                             {personal.phone}
                           </a>
@@ -264,7 +264,7 @@ export default function Contact() {
                       </div>
                       <a
                         href={`tel:${personal.phone.replace(/\s+/g, "")}`}
-                        className="shrink-0 text-xs px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-[rgba(0,245,212,0.3)] bg-white dark:bg-[#0f1922] text-slate-700 dark:text-[#00f5d4] hover:bg-slate-100 dark:hover:bg-[#00f5d4]/10 transition-colors font-mono font-medium flex items-center gap-1.5 shadow-sm"
+                        className="shrink-0 text-xs px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-[rgba(var(--accent-rgb),0.3)] bg-white dark:bg-theme-hover text-slate-700 dark:text-theme-accent hover:bg-slate-100 dark:hover:bg-theme-accent/10 transition-colors font-mono font-medium flex items-center gap-1.5 shadow-sm"
                       >
                         <span>Call</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -273,16 +273,16 @@ export default function Contact() {
                   )}
 
                   {/* Location Card */}
-                  <div className="bg-slate-50 dark:bg-[#050a0e]/80 border border-slate-200 dark:border-[rgba(0,245,212,0.15)] rounded-xl p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-[rgba(0,245,212,0.1)] flex items-center justify-center text-blue-600 dark:text-[#00f5d4] shrink-0">
+                  <div className="bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.85)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.15)] rounded-xl p-4 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-theme-accent/10 flex items-center justify-center text-theme-accent shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[11px] font-mono text-slate-500 dark:text-[#7a99a8] uppercase">Location</p>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-theme-muted uppercase">Location</p>
                       <p className="text-xs md:text-sm font-semibold text-slate-900 dark:text-white">
                         {personal.location}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-[#7a99a8]">Open to Remote, Hybrid & Relocation</p>
+                      <p className="text-[11px] text-slate-500 dark:text-theme-muted">Open to Remote, Hybrid & Relocation</p>
                     </div>
                   </div>
 
@@ -294,7 +294,7 @@ export default function Contact() {
                     href={personal.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 dark:border-[rgba(0,245,212,0.2)] bg-slate-50 dark:bg-[#050a0e]/40 text-slate-700 dark:text-[#7a99a8] hover:text-blue-600 dark:hover:text-[#00f5d4] hover:border-blue-400 dark:hover:border-[#00f5d4] hover:bg-white dark:hover:bg-[#00f5d4]/5 transition-all text-xs font-semibold"
+                    className="flex items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.55)] text-slate-700 dark:text-theme-muted hover:text-theme-accent hover:border-theme-accent hover:bg-white dark:hover:bg-theme-accent/5 transition-all text-xs font-semibold"
                   >
                     <Linkedin className="w-4 h-4 text-[#0077b5]" />
                     LinkedIn Profile ↗
@@ -303,7 +303,7 @@ export default function Contact() {
                     href={personal.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 dark:border-[rgba(0,245,212,0.2)] bg-slate-50 dark:bg-[#050a0e]/40 text-slate-700 dark:text-[#7a99a8] hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-[#00f5d4] hover:bg-white dark:hover:bg-[#00f5d4]/5 transition-all text-xs font-semibold"
+                    className="flex items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.55)] text-slate-700 dark:text-theme-muted hover:text-slate-900 dark:hover:text-white hover:border-theme-accent hover:bg-white dark:hover:bg-theme-accent/5 transition-all text-xs font-semibold"
                   >
                     <Github className="w-4 h-4" />
                     GitHub Profile ↗
@@ -312,9 +312,9 @@ export default function Contact() {
               </div>
 
               {/* Bottom Quick SLA Card */}
-              <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-[#050a0e]/50 border border-slate-200/80 dark:border-[rgba(0,245,212,0.1)] flex items-center gap-3">
-                <Clock className="w-5 h-5 text-blue-600 dark:text-[#00f5d4] shrink-0" />
-                <div className="text-xs text-slate-600 dark:text-[#7a99a8] leading-tight">
+              <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-[rgb(var(--bg-main-ch)/0.55)] border border-slate-200/80 dark:border-[rgba(var(--accent-rgb),0.1)] flex items-center gap-3">
+                <Clock className="w-5 h-5 text-theme-accent shrink-0" />
+                <div className="text-xs text-slate-600 dark:text-theme-muted leading-tight">
                   <p className="font-semibold text-slate-800 dark:text-slate-200">Quick Response Guarantee</p>
                   <p className="text-[11px] mt-0.5">I usually respond within 24 hours · IST (UTC+5:30)</p>
                 </div>
@@ -333,13 +333,13 @@ export default function Contact() {
             })}
             className="h-full"
           >
-            <div className="bg-white dark:bg-[#0f1922] border border-slate-200 dark:border-[rgba(0,245,212,0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
+            <div className="bg-white dark:bg-theme-hover border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.18)] rounded-2xl p-6 md:p-10 shadow-sm dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
               
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2">
                   Send a Direct Message
                 </h3>
-                <p className="text-slate-600 dark:text-[#7a99a8] text-sm mb-6 font-light">
+                <p className="text-slate-600 dark:text-theme-muted text-sm mb-6 font-light">
                   Fill in your details below. I typically respond within 24 hours.
                 </p>
 
@@ -380,11 +380,11 @@ export default function Contact() {
                     
                     {/* Name */}
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-700 dark:text-[#7a99a8] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-slate-700 dark:text-theme-muted uppercase tracking-wider mb-1.5">
                         Your Name <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <User className="w-4 h-4 text-slate-400 dark:text-[#7a99a8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <User className="w-4 h-4 text-slate-400 dark:text-theme-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                           type="text"
                           name="name"
@@ -392,18 +392,18 @@ export default function Contact() {
                           onChange={handleChange}
                           placeholder="e.g. John Doe"
                           required
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#050a0e]/90 border border-slate-200 dark:border-[rgba(0,245,212,0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#7a99a8]/50 text-sm focus:outline-none focus:border-blue-600 dark:focus:border-[#00f5d4] focus:ring-2 focus:ring-blue-600/15 dark:focus:ring-[#00f5d4]/20 transition-all"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.9)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[rgb(var(--text-muted-ch)/0.55)] text-sm focus:outline-none focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 transition-all"
                         />
                       </div>
                     </div>
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-700 dark:text-[#7a99a8] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-slate-700 dark:text-theme-muted uppercase tracking-wider mb-1.5">
                         Your Email <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
-                        <Mail className="w-4 h-4 text-slate-400 dark:text-[#7a99a8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Mail className="w-4 h-4 text-slate-400 dark:text-theme-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                           type="email"
                           name="email"
@@ -411,7 +411,7 @@ export default function Contact() {
                           onChange={handleChange}
                           placeholder="e.g. john@example.com"
                           required
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#050a0e]/90 border border-slate-200 dark:border-[rgba(0,245,212,0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#7a99a8]/50 text-sm focus:outline-none focus:border-blue-600 dark:focus:border-[#00f5d4] focus:ring-2 focus:ring-blue-600/15 dark:focus:ring-[#00f5d4]/20 transition-all"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.9)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[rgb(var(--text-muted-ch)/0.55)] text-sm focus:outline-none focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 transition-all"
                         />
                       </div>
                     </div>
@@ -420,25 +420,25 @@ export default function Contact() {
 
                   {/* Subject */}
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-[#7a99a8] uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-theme-muted uppercase tracking-wider mb-1.5">
                       Subject
                     </label>
                     <div className="relative">
-                      <MessageSquare className="w-4 h-4 text-slate-400 dark:text-[#7a99a8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <MessageSquare className="w-4 h-4 text-slate-400 dark:text-theme-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
                         placeholder="e.g. SDE Opportunity / Project Discussion"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#050a0e]/90 border border-slate-200 dark:border-[rgba(0,245,212,0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#7a99a8]/50 text-sm focus:outline-none focus:border-blue-600 dark:focus:border-[#00f5d4] focus:ring-2 focus:ring-blue-600/15 dark:focus:ring-[#00f5d4]/20 transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.9)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[rgb(var(--text-muted-ch)/0.55)] text-sm focus:outline-none focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 transition-all"
                       />
                     </div>
                   </div>
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-[#7a99a8] uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-theme-muted uppercase tracking-wider mb-1.5">
                       Message <span className="text-rose-500">*</span>
                     </label>
                     <textarea
@@ -448,7 +448,7 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Hi Saurabh, I came across your portfolio and wanted to reach out regarding..."
                       required
-                      className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#050a0e]/90 border border-slate-200 dark:border-[rgba(0,245,212,0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#7a99a8]/50 text-sm focus:outline-none focus:border-blue-600 dark:focus:border-[#00f5d4] focus:ring-2 focus:ring-blue-600/15 dark:focus:ring-[#00f5d4]/20 transition-all resize-y min-h-[110px]"
+                      className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[rgb(var(--bg-main-ch)/0.9)] border border-slate-200 dark:border-[rgba(var(--accent-rgb),0.2)] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[rgb(var(--text-muted-ch)/0.55)] text-sm focus:outline-none focus:border-theme-accent focus:ring-2 focus:ring-theme-accent/20 transition-all resize-y min-h-[110px]"
                     />
                   </div>
 
@@ -456,7 +456,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="mt-1 w-full flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed bg-slate-900 text-white hover:bg-blue-600 dark:bg-[#00f5d4] dark:text-[#050a0e] dark:hover:bg-[#00e5c4] dark:hover:shadow-[0_8px_30px_rgba(0,245,212,0.35)]"
+                    className="mt-1 w-full flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed bg-slate-900 text-white hover:bg-theme-accent hover:text-theme-contrast dark:bg-theme-accent dark:text-theme-contrast dark:hover:opacity-90 dark:hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.35)]"
                   >
                     {status === "loading" ? (
                       <>
@@ -471,7 +471,7 @@ export default function Contact() {
                     )}
                   </button>
 
-                  <p className="text-[11px] text-center text-slate-400 dark:text-[#7a99a8]/70 mt-0.5 font-mono">
+                  <p className="text-[11px] text-center text-slate-400 dark:text-[rgb(var(--text-muted-ch)/0.75)] mt-0.5 font-mono">
                     Direct delivery to {personal.email} · Spam protected
                   </p>
 

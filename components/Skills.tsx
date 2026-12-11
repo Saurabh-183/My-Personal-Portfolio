@@ -50,16 +50,16 @@ export default function Skills() {
             >
               <div
                 data-hover
-                className="group bg-[#0f1922] border border-[rgba(0,245,212,0.15)] p-8 relative overflow-hidden transition-all duration-500 hover:border-[rgba(0,245,212,0.4)] hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.4),0_0_50px_rgba(0,245,212,0.1)] h-full flex flex-col rounded-sm"
+                className="group bg-theme-hover border border-[rgba(var(--accent-rgb),0.15)] p-8 relative overflow-hidden transition-all duration-500 hover:border-[rgba(var(--accent-rgb),0.4)] hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.4),0_0_50px_rgba(var(--accent-rgb),0.1)] h-full flex flex-col rounded-sm"
               >
-                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#00f5d4] to-[rgba(0,245,212,0.2)] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
-                <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#00f5d4] opacity-0 blur-[60px] group-hover:opacity-20 transition-opacity duration-500 rounded-full pointer-events-none" />
+                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-theme-accent to-[rgba(var(--accent-rgb),0.2)] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
+                <div className="absolute -top-10 -right-10 w-32 h-32 bg-theme-accent opacity-0 blur-[60px] group-hover:opacity-20 transition-opacity duration-500 rounded-full pointer-events-none" />
 
                 <div className="flex items-center gap-3 mb-6 relative z-10">
-                  <div className="p-2 bg-[rgba(0,245,212,0.05)] border border-[rgba(0,245,212,0.2)] rounded-md group-hover:scale-110 group-hover:bg-[rgba(0,245,212,0.1)] transition-all duration-300 text-[#00f5d4]">
+                  <div className="p-2 bg-[rgba(var(--accent-rgb),0.05)] border border-[rgba(var(--accent-rgb),0.2)] rounded-md group-hover:scale-110 group-hover:bg-[rgba(var(--accent-rgb),0.1)] transition-all duration-300 text-theme-accent">
                     {getCategoryIcon(skill.category)}
                   </div>
-                  <p className="font-mono text-[#e8f4f8] text-[0.85rem] tracking-[0.1em] uppercase font-semibold">
+                  <p className="font-mono text-theme-text text-[0.85rem] tracking-[0.1em] uppercase font-semibold">
                     {skill.category}
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export default function Skills() {
                   {skill.items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1.5 text-[0.8rem] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.08)] text-[#7a99a8] font-mono hover:bg-[rgba(0,245,212,0.1)] hover:text-[#00f5d4] hover:border-[rgba(0,245,212,0.4)] transition-colors duration-300 cursor-default rounded-sm"
+                      className="px-3 py-1.5 text-[0.8rem] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.08)] text-theme-muted font-mono hover:bg-[rgba(var(--accent-rgb),0.1)] hover:text-theme-accent hover:border-[rgba(var(--accent-rgb),0.4)] transition-colors duration-300 cursor-default rounded-sm"
                     >
                       {item}
                     </span>
@@ -90,7 +90,7 @@ export default function Skills() {
               >
                 <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl transition-shadow h-full flex flex-col">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl">
+                    <div className="p-3 bg-theme-accent/10 text-theme-accent rounded-2xl">
                       {getCategoryIcon(skill.category)}
                     </div>
                     <h3 className="text-xl font-bold text-slate-900">{skill.category}</h3>

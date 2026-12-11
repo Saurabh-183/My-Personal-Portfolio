@@ -7,23 +7,41 @@
 @layer base {
   :root {
     --bg-main: #f8fafc;
+    --bg-main-ch: 248 250 252;
     --bg-card: #ffffff;
+    --bg-card-ch: 255 255 255;
     --bg-card-hover: #f1f5f9;
+    --bg-card-hover-ch: 241 245 249;
     --text-main: #0f172a;
+    --text-main-ch: 15 23 42;
     --text-muted: #64748b;
+    --text-muted-ch: 100 116 139;
     --accent: #2563eb;
     --accent-rgb: 37, 99, 235;
+    --accent-ch: 37 99 235;
+    --accent-2-rgb: 56, 189, 248;
+    --accent-contrast: #ffffff;
+    --accent-contrast-ch: 255 255 255;
     --border-subtle: rgba(15, 23, 42, 0.1);
   }
 
   .dark {
     --bg-main: #050a0e;
+    --bg-main-ch: 5 10 14;
     --bg-card: #0a1118;
+    --bg-card-ch: 10 17 24;
     --bg-card-hover: #0f1922;
+    --bg-card-hover-ch: 15 25 34;
     --text-main: #e8f4f8;
+    --text-main-ch: 232 244 248;
     --text-muted: #7a99a8;
+    --text-muted-ch: 122 153 168;
     --accent: #00f5d4;
     --accent-rgb: 0, 245, 212;
+    --accent-ch: 0 245 212;
+    --accent-2-rgb: 56, 189, 248;
+    --accent-contrast: #050a0e;
+    --accent-contrast-ch: 5 10 14;
     --border-subtle: rgba(0, 245, 212, 0.15);
   }
 }

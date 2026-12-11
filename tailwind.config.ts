@@ -20,12 +20,13 @@ const config: Config = {
           3: "#0f1922",
         },
         theme: {
-          bg: "var(--bg-main)",
-          card: "var(--bg-card)",
-          hover: "var(--bg-card-hover)",
-          text: "var(--text-main)",
-          muted: "var(--text-muted)",
-          accent: "var(--accent)",
+          bg: "rgb(var(--bg-main-ch) / <alpha-value>)",
+          card: "rgb(var(--bg-card-ch) / <alpha-value>)",
+          hover: "rgb(var(--bg-card-hover-ch) / <alpha-value>)",
+          text: "rgb(var(--text-main-ch) / <alpha-value>)",
+          muted: "rgb(var(--text-muted-ch) / <alpha-value>)",
+          accent: "rgb(var(--accent-ch) / <alpha-value>)",
+          contrast: "rgb(var(--accent-contrast-ch) / <alpha-value>)",
           border: "var(--border-subtle)"
         }
       },

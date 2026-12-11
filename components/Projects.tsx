@@ -31,20 +31,20 @@ export default function Projects() {
       {/* ----------------- FILTER BAR (DARK MODE) ----------------- */}
       <div className="hidden dark:block">
         <Reveal>
-          <div className="flex flex-wrap gap-4 mb-12 border-b border-[rgba(0,245,212,0.1)] pb-4">
+          <div className="flex flex-wrap gap-4 mb-12 border-b border-[rgba(var(--accent-rgb),0.12)] pb-4">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
                 className={`font-mono text-xs tracking-wider uppercase pb-2 relative transition-colors duration-300 ${
-                  activeFilter === cat ? "text-[#00f5d4]" : "text-[#7a99a8] hover:text-white"
+                  activeFilter === cat ? "text-theme-accent" : "text-theme-muted hover:text-white"
                 }`}
               >
                 {cat}
                 {activeFilter === cat && (
                   <motion.div
                     layoutId="activeFilterDark"
-                    className="absolute bottom-[-17px] left-0 right-0 h-0.5 bg-[#00f5d4]"
+                    className="absolute bottom-[-17px] left-0 right-0 h-0.5 bg-theme-accent"
                   />
                 )}
               </button>
@@ -63,7 +63,7 @@ export default function Projects() {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-sm ${
                   activeFilter === cat
-                    ? "bg-slate-900 text-white shadow-slate-900/20"
+                    ? "bg-theme-accent text-theme-contrast shadow-sm"
                     : "bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-slate-200"
                 }`}
               >
@@ -87,11 +87,11 @@ export default function Projects() {
               >
                   <div
                     data-hover
-                    className="group bg-[#0f1922] border border-[rgba(0,245,212,0.15)] p-7 flex flex-col gap-4 relative overflow-hidden transition-all duration-300 hover:border-[rgba(0,245,212,0.35)] hover:-translate-y-1.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5),0_0_40px_rgba(0,245,212,0.1)] h-full"
+                    className="group bg-theme-hover border border-[rgba(var(--accent-rgb),0.15)] p-7 flex flex-col gap-4 relative overflow-hidden transition-all duration-300 hover:border-[rgba(var(--accent-rgb),0.38)] hover:-translate-y-1.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5),0_0_40px_rgba(var(--accent-rgb),0.12)] h-full"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br from-[rgba(0,245,212,0.02)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-[rgba(var(--accent-rgb),0.03)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                     <div className="flex items-center justify-between gap-2 relative z-10">
-                      <span className="font-mono text-[0.62rem] text-[#00f5d4] opacity-40 tracking-[0.25em]">
+                      <span className="font-mono text-[0.62rem] text-theme-accent opacity-50 tracking-[0.25em]">
                         PROJECT / {project.num}
                       </span>
                       <div className="flex items-center gap-1.5 flex-wrap justify-end">
@@ -102,23 +102,23 @@ export default function Projects() {
                           </span>
                         )}
                         {project.featured && (
-                          <span className="font-mono text-[0.6rem] text-[#00f5d4] border border-[rgba(0,245,212,0.3)] px-2 py-0.5 tracking-widest">
+                          <span className="font-mono text-[0.6rem] text-theme-accent border border-[rgba(var(--accent-rgb),0.3)] px-2 py-0.5 tracking-widest">
                             FEATURED
                           </span>
                         )}
                       </div>
                     </div>
-                    <h3 className="text-lg font-bold leading-tight group-hover:text-[#00f5d4] transition-colors duration-200 text-white">
+                    <h3 className="text-lg font-bold leading-tight group-hover:text-theme-accent transition-colors duration-200 text-theme-text">
                       {project.title}
                     </h3>
-                    <p className="text-[#7a99a8] text-sm leading-relaxed font-light flex-1">
+                    <p className="text-theme-muted text-sm leading-relaxed font-light flex-1">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.map((s) => (
                         <span
                           key={s}
-                          className="font-mono text-[0.62rem] text-[#00f5d4] border border-[rgba(0,245,212,0.2)] px-2 py-0.5 tracking-wide"
+                          className="font-mono text-[0.62rem] text-theme-accent border border-[rgba(var(--accent-rgb),0.22)] px-2 py-0.5 tracking-wide"
                         >
                           {s}
                         </span>
@@ -129,7 +129,7 @@ export default function Projects() {
                         href={project.live || project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs text-[#00f5d4] flex items-center gap-2 group/link w-fit hover:gap-3 transition-all duration-200 mt-2"
+                        className="font-mono text-xs text-theme-accent flex items-center gap-2 group/link w-fit hover:gap-3 transition-all duration-200 mt-2"
                       >
                         {project.live || (project.github && project.github.includes("vercel.app")) ? "Live Demo" : "View Project"}
                         <span className="group-hover/link:translate-x-1 transition-transform duration-200">→</span>
@@ -153,7 +153,7 @@ export default function Projects() {
                   <div className="bg-white rounded-3xl p-8 md:p-10 border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.1)] transition-all duration-500 h-full flex flex-col group relative overflow-hidden">
 
                     {/* Decorative background circle */}
-                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-50 rounded-full group-hover:scale-150 transition-transform duration-700 pointer-events-none" />
+                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-theme-accent/10 rounded-full group-hover:scale-150 transition-transform duration-700 pointer-events-none" />
 
                     {(project.featured || ("status" in project && project.status)) && (
                       <div className="mb-4 flex flex-wrap items-center gap-2 relative z-10">
@@ -163,15 +163,15 @@ export default function Projects() {
                           </span>
                         )}
                         {"status" in project && project.status && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider rounded-full border border-blue-200">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-theme-accent/10 text-theme-accent text-xs font-bold uppercase tracking-wider rounded-full border border-theme-accent/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-theme-accent animate-pulse" />
                             {project.status}
                           </span>
                         )}
                       </div>
                     )}
 
-                    <h3 className="text-2xl font-extrabold text-slate-900 mb-4 group-hover:text-blue-600 transition-colors relative z-10">
+                    <h3 className="text-2xl font-extrabold text-slate-900 mb-4 group-hover:text-theme-accent transition-colors relative z-10">
                       {project.title}
                     </h3>
 
@@ -196,7 +196,7 @@ export default function Projects() {
                           href={project.live || project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-full px-6 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition-colors shadow-md"
+                          className="inline-flex items-center justify-center w-full px-6 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-theme-accent hover:text-theme-contrast transition-colors shadow-md"
                         >
                           {project.live || (project.github && project.github.includes("vercel.app")) ? "Launch Live Demo" : "View Source Code"}
                         </a>

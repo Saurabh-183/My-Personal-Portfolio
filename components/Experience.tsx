@@ -54,12 +54,12 @@ export default function Experience() {
 
       {/* ----------------- DARK MODE UI ----------------- */}
       <div className="hidden dark:block max-w-5xl mx-auto relative">
-        <div className="hidden md:block absolute left-[220px] top-4 bottom-0 w-px bg-gradient-to-b from-[#00f5d4] via-[rgba(0,245,212,0.2)] to-transparent" />
+        <div className="hidden md:block absolute left-[220px] top-4 bottom-0 w-px bg-gradient-to-b from-theme-accent via-[rgba(var(--accent-rgb),0.2)] to-transparent" />
         <div className="flex flex-col gap-16">
           <div ref={darkExpRef} className="flex flex-col gap-12">
             {experiences.map((exp, i) => (
               <div key={i} className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
-                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#00f5d4] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
+                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-theme-bg border-2 border-theme-accent rounded-full transform -translate-x-[6px] group-hover:bg-theme-accent group-hover:shadow-[0_0_15px_rgba(var(--accent-rgb),0.8)] transition-all duration-300 z-10" />
                 <motion.div
                   {...getCornerMotionProps(i, 2, isDarkExpInView, {
                     x: -140,
@@ -69,16 +69,16 @@ export default function Experience() {
                   })}
                   className="pt-1"
                 >
-                  <p className="font-mono text-[#00f5d4] text-sm leading-relaxed">{exp.period}</p>
+                  <p className="font-mono text-theme-accent text-sm leading-relaxed">{exp.period}</p>
                   {"status" in exp && exp.status && (
                     <div className="mt-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[rgba(0,245,212,0.1)] text-[#00f5d4] border border-[#00f5d4]/30">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00f5d4] animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-theme-accent/10 text-theme-accent border border-theme-accent/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-theme-accent animate-pulse" />
                         {exp.status}
                       </span>
                     </div>
                   )}
-                  <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{exp.location}</p>
+                  <p className="text-theme-muted text-xs font-mono mt-2 opacity-70">{exp.location}</p>
                 </motion.div>
                 <motion.div
                   {...getCornerMotionProps(i, 2, isDarkExpInView, {
@@ -87,15 +87,15 @@ export default function Experience() {
                     rotate: i % 2 === 0 ? 5 : -5,
                     scale: 0.84,
                   })}
-                  className="bg-[#0a1118] border border-[rgba(0,245,212,0.1)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.3)] transition-colors relative"
+                  className="bg-theme-card border border-[rgba(var(--accent-rgb),0.1)] p-8 rounded-sm hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors relative"
                 >
-                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.1)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.3)] transition-colors" />
+                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-theme-card border-l border-b border-[rgba(var(--accent-rgb),0.1)] transform rotate-45 group-hover:border-[rgba(var(--accent-rgb),0.3)] transition-colors" />
                   <h3 className="text-2xl font-bold mb-1">{exp.company}</h3>
-                  <p className="font-mono text-[#00f5d4] text-sm mb-6">{exp.role}</p>
+                  <p className="font-mono text-theme-accent text-sm mb-6">{exp.role}</p>
                   <ul className="space-y-3">
                     {exp.points.map((point, j) => (
-                      <li key={j} className="text-[#7a99a8] text-[0.95rem] leading-relaxed font-light pl-5 relative">
-                        <span className="absolute left-0 text-[#00f5d4]">›</span>
+                      <li key={j} className="text-theme-muted text-[0.95rem] leading-relaxed font-light pl-5 relative">
+                        <span className="absolute left-0 text-theme-accent">›</span>
                         {point}
                       </li>
                     ))}
@@ -105,12 +105,12 @@ export default function Experience() {
             ))}
           </div>
 
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-[rgba(0,245,212,0.1)] to-transparent my-4" />
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-[rgba(var(--accent-rgb),0.1)] to-transparent my-4" />
 
           <div ref={darkEduRef} className="flex flex-col gap-12">
             {educationItems.map((item, i) => (
               <div key={i} className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8 md:gap-20 relative group">
-                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-[#050a0e] border-2 border-[#7a99a8] rounded-full transform -translate-x-[6px] group-hover:bg-[#00f5d4] group-hover:border-[#00f5d4] group-hover:shadow-[0_0_15px_rgba(0,245,212,0.8)] transition-all duration-300 z-10" />
+                <div className="hidden md:block absolute left-[220px] top-2 w-3 h-3 bg-theme-bg border-2 border-theme-muted rounded-full transform -translate-x-[6px] group-hover:bg-theme-accent group-hover:border-theme-accent group-hover:shadow-[0_0_15px_rgba(var(--accent-rgb),0.8)] transition-all duration-300 z-10" />
                 <motion.div
                   {...getCornerMotionProps(i, 2, isDarkEduInView, {
                     x: -140,
@@ -120,8 +120,8 @@ export default function Experience() {
                   })}
                   className="pt-1"
                 >
-                  <p className="font-mono text-[#7a99a8] group-hover:text-[#00f5d4] transition-colors text-sm leading-relaxed">{item.period}</p>
-                  <p className="text-[#7a99a8] text-xs font-mono mt-2 opacity-70">{item.location}</p>
+                  <p className="font-mono text-theme-muted group-hover:text-theme-accent transition-colors text-sm leading-relaxed">{item.period}</p>
+                  <p className="text-theme-muted text-xs font-mono mt-2 opacity-70">{item.location}</p>
                 </motion.div>
                 <motion.div
                   {...getCornerMotionProps(i, 2, isDarkEduInView, {
@@ -130,15 +130,15 @@ export default function Experience() {
                     rotate: i % 2 === 0 ? 5 : -5,
                     scale: 0.84,
                   })}
-                  className="bg-[#0a1118] border border-[rgba(0,245,212,0.05)] p-8 rounded-sm hover:border-[rgba(0,245,212,0.2)] transition-colors relative"
+                  className="bg-theme-card border border-[rgba(var(--accent-rgb),0.08)] p-8 rounded-sm hover:border-[rgba(var(--accent-rgb),0.25)] transition-colors relative"
                 >
-                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-[#0a1118] border-l border-b border-[rgba(0,245,212,0.05)] transform rotate-45 group-hover:border-[rgba(0,245,212,0.2)] transition-colors" />
-                  <span className="text-xs font-mono text-[#00f5d4] mb-2 block tracking-widest uppercase opacity-60">{item.type}</span>
-                  <h3 className="text-xl font-bold mb-1 text-[#e8f4f8]">{item.degree}</h3>
-                  <p className="font-mono text-[#7a99a8] text-sm mb-6">{item.institution}</p>
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-[rgba(0,245,212,0.05)] border border-[rgba(0,245,212,0.15)]">
-                    <span className="text-[#00f5d4] font-mono text-sm">{item.highlightLabel}</span>
-                    <span className="text-white font-bold">{item.highlightValue}</span>
+                  <div className="hidden md:block absolute top-3 -left-[9px] w-4 h-4 bg-theme-card border-l border-b border-[rgba(var(--accent-rgb),0.08)] transform rotate-45 group-hover:border-[rgba(var(--accent-rgb),0.25)] transition-colors" />
+                  <span className="text-xs font-mono text-theme-accent mb-2 block tracking-widest uppercase opacity-60">{item.type}</span>
+                  <h3 className="text-xl font-bold mb-1 text-theme-text">{item.degree}</h3>
+                  <p className="font-mono text-theme-muted text-sm mb-6">{item.institution}</p>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-[rgba(var(--accent-rgb),0.05)] border border-[rgba(var(--accent-rgb),0.15)]">
+                    <span className="text-theme-accent font-mono text-sm">{item.highlightLabel}</span>
+                    <span className="text-theme-text font-bold">{item.highlightValue}</span>
                   </div>
                 </motion.div>
               </div>
@@ -154,7 +154,7 @@ export default function Experience() {
           {/* Work Experience */}
           <div className="space-y-8">
             <h3 className="text-2xl font-bold text-slate-800 border-b border-slate-200 pb-2 flex items-center gap-2">
-              <span className="w-8 h-1 bg-blue-600 rounded-full"></span>
+              <span className="w-8 h-1 bg-theme-accent rounded-full"></span>
               Work Experience
             </h3>
             <div ref={lightExpRef} className="space-y-8">
@@ -172,11 +172,11 @@ export default function Experience() {
                     <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
                       <div>
                         <h4 className="text-xl font-bold text-slate-900">{exp.role}</h4>
-                        <p className="text-blue-600 font-medium">{exp.company}</p>
+                        <p className="text-theme-accent font-medium">{exp.company}</p>
                       </div>
                       <div className="text-left md:text-right">
                         <div className="flex flex-wrap items-center md:justify-end gap-2 mb-1">
-                          <span className="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                          <span className="inline-block px-3 py-1 bg-theme-accent/10 text-theme-accent rounded-full text-sm font-medium">
                             {exp.period}
                           </span>
                           {"status" in exp && exp.status && (
@@ -192,7 +192,7 @@ export default function Experience() {
                     <ul className="space-y-2 mt-6">
                       {exp.points.map((point, j) => (
                         <li key={j} className="text-slate-600 text-[0.95rem] leading-relaxed flex items-start gap-3">
-                          <span className="text-blue-500 font-bold mt-0.5">•</span>
+                          <span className="text-theme-accent font-bold mt-0.5">•</span>
                           <span>{point}</span>
                         </li>
                       ))}
@@ -206,7 +206,7 @@ export default function Experience() {
           {/* Education */}
           <div className="space-y-8 pt-8">
             <h3 className="text-2xl font-bold text-slate-800 border-b border-slate-200 pb-2 flex items-center gap-2">
-              <span className="w-8 h-1 bg-indigo-500 rounded-full"></span>
+              <span className="w-8 h-1 bg-theme-accent rounded-full"></span>
               Education
             </h3>
             <div ref={lightEduRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -217,13 +217,13 @@ export default function Experience() {
                   className="h-full"
                 >
                   <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
-                    <span className="text-xs font-bold text-indigo-500 mb-2 uppercase tracking-wider">{item.type}</span>
+                    <span className="text-xs font-bold text-theme-accent mb-2 uppercase tracking-wider">{item.type}</span>
                     <h4 className="text-lg font-bold text-slate-900 leading-snug mb-1">{item.degree}</h4>
                     <p className="text-slate-600 font-medium text-sm mb-4">{item.institution}</p>
                     
                     <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
                       <div className="text-sm text-slate-500">{item.period}</div>
-                      <div className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-bold">
+                      <div className="px-3 py-1 bg-theme-accent/10 text-theme-accent rounded-lg text-sm font-bold">
                         {item.highlightLabel}: {item.highlightValue}
                       </div>
                     </div>
